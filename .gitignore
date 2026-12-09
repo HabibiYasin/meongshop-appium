@@ -1,0 +1,7 @@
+node_modules/
+.appium/
+reports/
+.tools/
+__pycache__/
+*.log
+/artifacts/apk/
