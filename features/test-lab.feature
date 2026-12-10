@@ -1,20 +1,19 @@
-# language: id
 @test-lab
-Fitur: Simulasi gangguan dan reset data uji
+Feature: Test Lab error simulation and data reset
 
-  Skenario: Katalog dapat dimuat ulang setelah gangguan satu kali
-    Dengan pengguna berada di pengaturan mock Test Lab
-    Ketika pengguna mengatur delay 100 ms dan memicu satu gangguan katalog
-    Dan pengguna menyegarkan katalog
-    Maka katalog menampilkan tombol coba lagi
-    Ketika pengguna mencoba memuat ulang katalog
-    Maka produk demo muncul di hasil pencarian
+  Scenario: The catalog recovers after a one-time error
+    Given the user is in the Test Lab mock settings
+    When the user sets a 100 ms delay and triggers a one-time catalog error
+    And the user refreshes the catalog
+    Then the catalog shows a retry button
+    When the user retries loading the catalog
+    Then the demo product appears in the search results
 
-  Skenario: Konfirmasi reset mengembalikan sesi dan pengaturan awal
-    Dengan pengguna sudah masuk dengan akun demo "normal"
-    Dan pengguna berada di pengaturan mock Test Lab
-    Ketika pengguna mengatur delay 100 ms
-    Maka Test Lab menampilkan delay 100 ms
-    Ketika pengguna mengonfirmasi reset data
-    Maka Test Lab menampilkan sesi tamu tanpa delay atau gangguan
-    Dan halaman Akun menyediakan tombol masuk
+  Scenario: Confirming a data reset restores the session and default settings
+    Given the user is signed in with the "normal" demo account
+    And the user is in the Test Lab mock settings
+    When the user sets a 100 ms delay
+    Then Test Lab shows a delay of 100 ms
+    When the user confirms the data reset
+    Then Test Lab shows a guest session with no delay or errors
+    And the Account page offers a sign-in button

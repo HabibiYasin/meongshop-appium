@@ -1,43 +1,44 @@
-# Bukti QA Automation · Checkout dengan voucher
+# QA automation evidence · Checkout with a voucher
 
-Skenario [`@checkout` dan `@smoke`](../features/checkout.feature#L9)
-memeriksa alamat baru, penolakan voucher kedaluwarsa, perhitungan total, dan
-pembuatan pesanan transfer bank. Tes berjalan di Android Emulator 17 (API 37)
-dengan Appium 3.9.0 dan UiAutomator2 8.7.3. APK **Meongshop Appium** dibangun
-dari [commit `cb4b220`](https://github.com/HabibiYasin/meongshop/commit/cb4b2204917416a95ca81a82370404583c97f23f).
+The scenario tagged `@checkout` and `@smoke` checks a new address, expired
+voucher rejection, total calculation, and creation of a bank transfer order.
+It ran on Android Emulator 17 (API 37) with Appium 3.9.0 and UiAutomator2 8.7.3.
+The **Meongshop Appium** APK was built from commit `cb4b220`.
+[Checkout scenario](../features/checkout.feature#L8) ·
+[APK source commit](https://github.com/HabibiYasin/meongshop/commit/cb4b2204917416a95ca81a82370404583c97f23f)
 
-## Hasil
+## Results
 
-**1 skenario lulus.** [Laporan JSON Cucumber](../artifacts/qa-checkout/cucumber.json)
-mencatat hasil tiap langkah.
+**One scenario passed.** The Cucumber report records each step's result.
+[Cucumber JSON report](../artifacts/qa-checkout/cucumber.json)
 
-| Pemeriksaan | Hasil pada aplikasi |
+| Check | App result |
 | --- | --- |
-| Pilih alamat baru | Checkout menampilkan penerima baru di Jakarta |
-| Terapkan `LAMA` | Pesan **Voucher sudah kedaluwarsa.** muncul |
-| Pilih `DEMO20` | Voucher aktif dan potongan Rp20.000 tampil |
-| Hitung total | Rp5.998.000 untuk dua unit Midnight Navy + ongkir Rp18.000 − diskon Rp20.000 = **Rp5.996.000** |
-| Buat pesanan transfer bank | Detail pesanan menampilkan status **Belum bayar** |
+| Select a new address | Checkout shows the new recipient in Jakarta |
+| Apply `LAMA` | Checkout shows the expired voucher message (**Voucher sudah kedaluwarsa.**) |
+| Select `DEMO20` | Checkout shows the active voucher and an Rp20.000 discount |
+| Calculate the total | Rp5.998.000 for two Midnight Navy units + Rp18.000 shipping − Rp20.000 discount = **Rp5.996.000** |
+| Place a bank transfer order | The order details show an unpaid status (**Belum bayar**) |
 
-Step definition checkout memanggil page object yang memeriksa `checkout_final_total`
-melalui `resource-id` Android. Nilai yang diharapkan dihitung dari
-[fixture katalog](../fixtures/catalog.mjs) dan dibandingkan dengan total
-yang ditampilkan aplikasi. Lihat [step definitions](../steps/checkout.steps.mjs)
-dan [page object checkout](../pages/checkout.mjs).
+The checkout step calls the page object to find `checkout_final_total` by
+Android `resource-id` and compare the total shown in the app with the expected
+amount calculated from the catalog fixture.
+[Catalog fixture](../fixtures/catalog.mjs) ·
+[Checkout step definitions](../steps/checkout.steps.mjs) ·
+[Checkout page object](../pages/checkout.mjs)
 
-Tangkapan layar diambil setelah pemeriksaan total lulus, sebelum tes memilih
-metode transfer bank.
+The test took the screenshot after verifying the total and before selecting
+bank transfer.
 
-<img src="../artifacts/qa-checkout/checkout-total.png" alt="Checkout dengan voucher DEMO20 dan total pembayaran Rp5.996.000" width="320">
+<img src="../artifacts/qa-checkout/checkout-total.png" alt="Checkout with voucher DEMO20 and a payment total of Rp5.996.000" width="320">
 
-## Jalankan ulang
+## Rerun the test
 
-Setelah [server Appium dan APK uji siap](../README.md),
-jalankan dari root `Meshop Testing Appium`.
+When the Appium server is running and the APK is installed, run the command
+from the root of `Meshop Testing Appium`. [Setup instructions](../README.md)
 
 ```powershell
 npm.cmd test -- --tags '@checkout and @smoke'
 ```
 
-Laporan eksekusi baru tersedia di `reports/cucumber.html` dan
-`reports/cucumber.json`.
+The new run writes reports to `reports/cucumber.html` and `reports/cucumber.json`.

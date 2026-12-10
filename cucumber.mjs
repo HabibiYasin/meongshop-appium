@@ -5,7 +5,13 @@ const suite = {
 
 export default {
   ...suite,
-  format: ['progress', 'html:reports/cucumber.html', 'json:reports/cucumber.json'],
+  format: [
+    'progress',
+    'html:reports/cucumber.html',
+    'json:reports/cucumber.json',
+    'allure-cucumberjs/reporter:reports/allure-formatter.log',
+  ],
+  formatOptions: { resultsDir: 'reports/allure-results' },
 };
 
 export const dry = {

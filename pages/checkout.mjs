@@ -104,7 +104,7 @@ export class CheckoutPage {
   async submitReview() {
     await this.android.click(`order_${this.orderId}_${this.fixture.lineId}_review_button`, { scroll: 'down' });
     await this.android.click('review_rating_5_button');
-    await this.android.type('review_comment_input', 'Pesanan demo diterima dengan baik.');
+    await this.android.type('review_comment_input', 'The demo order arrived in good condition.');
     await this.android.hideKeyboard();
     await this.android.click('review_submit_button');
   }

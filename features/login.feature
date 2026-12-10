@@ -1,26 +1,25 @@
-# language: id
-@akun
-Fitur: Login akun demo
-  Pengguna dapat masuk sesuai status akunnya.
+@account
+Feature: Demo account sign-in
+  Users can sign in based on their account status.
 
-  Dasar:
-    Dengan pengguna berada di layar login
+  Background:
+    Given the user is on the sign-in screen
 
   @smoke
-  Skenario konsep: Akun aktif melihat saldo awalnya
-    Ketika pengguna masuk dengan akun demo "<akun>"
-    Maka halaman Akun menampilkan "<nama>"
-    Dan saldo awal yang ditampilkan adalah "<saldo>"
+  Scenario Outline: Active accounts show their starting balance
+    When the user signs in with the "<account>" demo account
+    Then the Account page shows the "<account>" demo account name
+    And the starting balance is "<balance>"
 
-    Contoh:
-      | akun   | nama            | saldo         |
-      | normal | Pengguna Normal | Rp10.000.000  |
-      | vip    | Pengguna VIP    | Rp100.000.000 |
+    Examples:
+      | account | balance       |
+      | normal  | Rp10.000.000  |
+      | vip     | Rp100.000.000 |
 
-  Skenario: Akun terblokir ditolak
-    Ketika pengguna masuk dengan akun demo "terblokir"
-    Maka login ditolak dengan pesan "Akun ini diblokir."
+  Scenario: A blocked account cannot sign in
+    When the user signs in with the "blocked" demo account
+    Then sign-in fails with a blocked account message
 
-  Skenario: Kata sandi yang salah ditolak
-    Ketika pengguna mencoba masuk sebagai "normal@meshop.id" dengan kata sandi "salah"
-    Maka login ditolak dengan pesan "Email atau password salah."
+  Scenario: An incorrect password is rejected
+    When the user attempts to sign in as "normal@meshop.id" with password "wrong-password"
+    Then sign-in fails with an invalid credentials message

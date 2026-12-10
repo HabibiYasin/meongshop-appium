@@ -8,15 +8,20 @@
     "npm": ">=10"
   },
   "scripts": {
+    "pretest": "node -e \"require('node:fs').rmSync('reports/allure-results', { recursive: true, force: true })\"",
     "test": "cucumber-js",
-    "test:smoke": "cucumber-js --tags @smoke",
+    "test:smoke": "npm run test -- --tags @smoke",
     "test:dry": "cucumber-js --profile dry",
+    "report:allure": "allure generate reports/allure-results --clean --single-file --output reports/allure-report",
     "appium:setup": "appium driver install uiautomator2@8.7.3",
     "appium:doctor": "appium driver doctor uiautomator2",
     "appium": "appium --address 127.0.0.1 --port 4725"
   },
   "devDependencies": {
     "@cucumber/cucumber": "13.3.0",
+    "@cucumber/messages": "34.2.1",
+    "allure-commandline": "2.46.2",
+    "allure-cucumberjs": "3.16.0",
     "appium": "3.9.0",
     "webdriver": "9.32.0"
   }

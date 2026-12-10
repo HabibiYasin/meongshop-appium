@@ -1,7 +1,7 @@
-const demoButtons = {
-  normal: 'login_demo-user_button',
-  vip: 'login_demo-vip_button',
-  terblokir: 'login_demo-blocked_button',
+const demoAccounts = {
+  normal: { button: 'login_demo-user_button', name: 'Pengguna Normal' },
+  vip: { button: 'login_demo-vip_button', name: 'Pengguna VIP' },
+  blocked: { button: 'login_demo-blocked_button' },
 };
 
 export class AccountPage {
@@ -15,8 +15,8 @@ export class AccountPage {
   }
 
   async loginDemo(account) {
-    const button = demoButtons[account];
-    if (!button) throw new Error(`Akun demo tidak dikenal: ${account}`);
+    const button = demoAccounts[account]?.button;
+    if (!button) throw new Error(`Unknown demo account: ${account}`);
 
     await this.android.click(button, { scroll: 'down' });
     await this.android.click('login_submit_button', { scroll: 'up' });
@@ -31,6 +31,13 @@ export class AccountPage {
 
   async expectSignedIn() {
     await this.android.element('account_orders_button');
+  }
+
+  async expectDemoAccountName(account) {
+    const name = demoAccounts[account]?.name;
+    if (!name) throw new Error(`No display name configured for demo account: ${account}`);
+    await this.expectSignedIn();
+    await this.android.expectText(name);
   }
 
   expectBalance(balance) {

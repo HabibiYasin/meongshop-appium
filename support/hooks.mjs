@@ -48,7 +48,7 @@ After({ timeout: 180_000 }, async function ({ result, testCaseStartedId }) {
         await writeFile(join(directory, filename), data);
         await this.attach(data, { mediaType: mime, fileName: filename });
       } catch (error) {
-        await this.attach(`Lampiran ${extension} gagal: ${error.message}`, 'text/plain');
+        await this.attach(`Could not attach ${extension}: ${error.message}`, 'text/plain');
       }
     }
   } finally {

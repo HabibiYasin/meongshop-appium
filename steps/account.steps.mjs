@@ -1,36 +1,39 @@
 import { Given, Then, When } from '@cucumber/cucumber';
 
-Given('pengguna berada di layar login', async function () {
+Given('the user is on the sign-in screen', async function () {
   await this.account.openLogin();
 });
 
-Given('pengguna sudah masuk dengan akun demo {string}', async function (account) {
+Given('the user is signed in with the {string} demo account', async function (account) {
   await this.account.openLogin();
   await this.account.loginDemo(account);
   await this.account.expectSignedIn();
 });
 
-When('pengguna masuk dengan akun demo {string}', async function (account) {
+When('the user signs in with the {string} demo account', async function (account) {
   await this.account.loginDemo(account);
 });
 
-When('pengguna mencoba masuk sebagai {string} dengan kata sandi {string}', async function (email, password) {
+When('the user attempts to sign in as {string} with password {string}', async function (email, password) {
   await this.account.loginWithPassword(email, password);
 });
 
-Then('halaman Akun menampilkan {string}', async function (name) {
-  await this.account.expectSignedIn();
-  await this.android.expectText(name);
+Then('the Account page shows the {string} demo account name', async function (account) {
+  await this.account.expectDemoAccountName(account);
 });
 
-Then('saldo awal yang ditampilkan adalah {string}', async function (balance) {
+Then('the starting balance is {string}', async function (balance) {
   await this.account.expectBalance(balance);
 });
 
-Then('login ditolak dengan pesan {string}', async function (message) {
-  await this.account.expectLoginError(message);
+Then('sign-in fails with a blocked account message', async function () {
+  await this.account.expectLoginError('Akun ini diblokir.');
 });
 
-Then('halaman Akun menyediakan tombol masuk', async function () {
+Then('sign-in fails with an invalid credentials message', async function () {
+  await this.account.expectLoginError('Email atau password salah.');
+});
+
+Then('the Account page offers a sign-in button', async function () {
   await this.account.expectGuest();
 });

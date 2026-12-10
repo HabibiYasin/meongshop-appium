@@ -10,7 +10,7 @@ async function adb(...args) {
     const { stdout } = await exec(config.adb, ['-s', config.serial, ...args], { timeout: 20_000 });
     return stdout.trim();
   } catch (error) {
-    throw new Error(`Perintah ADB gagal untuk ${config.serial}: ${args.join(' ')}. ${error.stderr?.trim() || error.message}`, { cause: error });
+    throw new Error(`ADB command failed for ${config.serial}: ${args.join(' ')}. ${error.stderr?.trim() || error.message}`, { cause: error });
   }
 }
 
@@ -18,24 +18,24 @@ export async function verifyEnvironment() {
   try {
     const result = await fetch(new URL('status', config.serverUrl), { signal: AbortSignal.timeout(5_000) });
     if (!result.ok || !(await result.json()).value?.ready) {
-      throw new Error(`Status HTTP ${result.status}, server belum siap.`);
+      throw new Error(`HTTP status ${result.status}. The server is not ready.`);
     }
   } catch (error) {
-    throw new Error(`Appium tidak siap di ${config.serverUrl.href}. Jalankan npm run appium.`, { cause: error });
+    throw new Error(`Appium is not ready at ${config.serverUrl.href}. Run npm run appium.`, { cause: error });
   }
 
   const state = await adb('get-state');
-  if (state !== 'device') throw new Error(`${config.serial} belum siap: ${state}`);
+  if (state !== 'device') throw new Error(`${config.serial} is not ready: ${state}`);
 
   const apk = await adb('shell', 'pm', 'path', config.appPackage);
   if (!apk.startsWith('package:')) {
-    throw new Error(`Pasang APK ${config.appPackage} di ${config.serial} terlebih dahulu.`);
+    throw new Error(`Install the ${config.appPackage} APK on ${config.serial} first.`);
   }
 }
 
 export async function resetTestApp() {
   const result = await adb('shell', 'pm', 'clear', config.appPackage);
-  if (result !== 'Success') throw new Error(`Reset data APK pengujian gagal: ${result}`);
+  if (result !== 'Success') throw new Error(`Could not reset the test app data: ${result}`);
 }
 
 export function openSession() {

@@ -12,7 +12,7 @@ $source = if ($env:MESHOP_SOURCE) {
     Join-Path (Split-Path -Parent $workspace) 'Meshop'
 }
 if (!(Test-Path -LiteralPath (Join-Path $source 'pubspec.yaml') -PathType Leaf)) {
-    throw "Sumber Meshop tidak ditemukan di $source. Periksa MESHOP_SOURCE."
+    throw "Meshop source was not found at $source. Check MESHOP_SOURCE."
 }
 
 $inputs = @(
@@ -58,7 +58,7 @@ android {
     Push-Location -LiteralPath $staging
     try {
         & flutter build apk --debug "--target-platform=$TargetPlatform"
-        if ($LASTEXITCODE -ne 0) { throw 'Build APK Meongshop Appium gagal.' }
+        if ($LASTEXITCODE -ne 0) { throw 'The Meongshop Appium APK build failed.' }
     } finally {
         Pop-Location
     }

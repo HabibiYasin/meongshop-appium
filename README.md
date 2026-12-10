@@ -1,27 +1,27 @@
 # Appium Meongshop
 
-Suite end-to-end Android memakai Appium, UiAutomator2, dan Cucumber.js. Suite mereset paket uji `id.meshop.meshop.appium` sebelum setiap skenario. Jalankan satu proses tes per emulator.
+This Android end-to-end suite uses Appium, UiAutomator2, and Cucumber.js. It resets the test package `id.meshop.meshop.appium` before each scenario. Run one test process per emulator.
 
-Workspace ini membaca seed dan membangun APK dari proyek [Meongshop](https://github.com/HabibiYasin/meongshop). Jika belum punya sumber aplikasi, jalankan perintah ini dari folder induk workspace Appium.
+This workspace reads seed data and builds the APK from the Meongshop project. If you need a copy of the app source, run this command from the parent directory of the Appium workspace. [Meongshop repository](https://github.com/HabibiYasin/meongshop)
 
 ```powershell
 git clone https://github.com/HabibiYasin/meongshop.git Meshop
 ```
 
-Defaultnya, folder sumber `Meshop` berada sejajar dengan workspace Appium. Untuk lokasi lain, set `$env:MESHOP_SOURCE` ke root proyek di terminal yang membangun APK dan menjalankan tes.
+By default, the `Meshop` source directory sits alongside the Appium workspace. If it lives elsewhere, set `$env:MESHOP_SOURCE` to the app source root in the terminal you use to build the APK and run tests.
 
-| Skenario | Yang diperiksa |
+| Feature | Coverage |
 | --- | --- |
-| [Login](features/login.feature) | Akun Normal dan VIP, saldo awal, akun terblokir, dan kata sandi salah |
-| [Katalog](features/catalog.feature) | Pencarian, pemulihan hasil kosong, galeri, varian wajib, dan jumlah di keranjang |
-| [Checkout](features/checkout.feature) | Alamat, voucher, total, percobaan ulang pembayaran, penyelesaian pesanan, ulasan, dan riwayat setelah restart |
-| [Test Lab](features/test-lab.feature) | Gangguan katalog satu kali, pemulihan melalui **Coba lagi**, delay, dan reset |
+| [Sign-in](features/login.feature) | Normal and VIP accounts, starting balances, blocked accounts, and invalid passwords |
+| [Catalog](features/catalog.feature) | Product search, clearing a search with no matches, the photo gallery, required variants, and cart quantity |
+| [Checkout](features/checkout.feature) | Addresses, vouchers, totals, payment retries, order completion, reviews, and order history after restarting |
+| [Test Lab](features/test-lab.feature) | One-time catalog errors, retry recovery, delay, and data reset |
 
-Step definitions di `steps/` memakai page objects di `pages/`. Fixture di `fixtures/` membaca produk, varian, toko, dan voucher dari seed Meshop untuk memilih produk dan menghitung total checkout.
+Step definitions in `steps/` use page objects in `pages/`. The fixture in `fixtures/` reads products, variants, stores, and vouchers from the Meshop seed data to select a product and calculate the checkout total.
 
-## Terminal 1 · Jalankan server Appium
+## Terminal 1 · Start the Appium server
 
-Gunakan Node.js 24 LTS, npm 10 atau lebih baru, Flutter, JDK 17, Android SDK, dan emulator aktif. Jalankan perintah dari root `Meshop Testing Appium`. Sesuaikan lokasi SDK dan JDK dengan instalasi Anda. Jalankan instalasi dependensi dan driver saat menyiapkan workspace.
+Use Node.js 24 LTS, npm 10 or later, Flutter, JDK 17, the Android SDK, and a running emulator. Run these commands from the root of `Meshop Testing Appium`. Adjust the SDK and JDK paths to match your installation. Install the dependencies and driver when setting up the workspace.
 
 ```powershell
 npm.cmd ci
@@ -33,11 +33,11 @@ npm.cmd run appium:doctor
 npm.cmd run appium
 ```
 
-Server berjalan di `http://127.0.0.1:4725`. Biarkan terminal ini terbuka selama tes.
+The server listens on `http://127.0.0.1:4725`. Leave this terminal open while the tests run.
 
-## Terminal 2 · Bangun APK uji dan jalankan tes
+## Terminal 2 · Build the test APK and run tests
 
-Mulai dari root `Meshop Testing Appium` di terminal kedua. Pilih serial dari hasil `adb devices -l`. Bangun ulang APK setelah sumber aplikasi atau seed berubah.
+In the second terminal, start from the root of `Meshop Testing Appium`. Choose the emulator serial from the output of `adb devices -l`. Rebuild the APK when the app source or seed data changes.
 
 ```powershell
 $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
@@ -47,25 +47,35 @@ $adb = Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'
 $env:ANDROID_SERIAL = 'emulator-5554'
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\automation\build-test-apk.ps1
-if ($LASTEXITCODE -ne 0) { throw 'Build APK uji gagal.' }
+if ($LASTEXITCODE -ne 0) { throw 'The test APK build failed.' }
 & $adb -s $env:ANDROID_SERIAL install -r '.\artifacts\apk\meshop-appium.apk'
-if ($LASTEXITCODE -ne 0) { throw 'Instalasi APK uji gagal.' }
+if ($LASTEXITCODE -ne 0) { throw 'The test APK installation failed.' }
 ```
 
-Skrip membangun APK dari salinan sementara sumber Meshop dengan paket `id.meshop.meshop.appium` dan label **Meongshop Appium**. APK uji bisa dipasang berdampingan dengan aplikasi utama. Tambahkan `-TargetPlatform android-arm64` pada perintah build untuk perangkat ARM64.
+The script builds the APK from a temporary copy of the Meshop source using package `id.meshop.meshop.appium` and the label **Meongshop Appium**. You can install the test APK alongside the main app. For ARM64 devices, add `-TargetPlatform android-arm64` to the build command.
 
 ```powershell
-npm.cmd run test:dry               # Periksa Gherkin dan step definitions
-npm.cmd run test:smoke             # Jalankan lima skenario utama
-npm.cmd test                       # Jalankan semua skenario
-npm.cmd test -- --tags '@checkout' # Jalankan skenario checkout
+npm.cmd run test:dry               # Check Gherkin and step definitions
+npm.cmd run test:smoke             # Run the five smoke scenarios
+npm.cmd test                       # Run all scenarios
+npm.cmd test -- --tags '@checkout' # Run checkout scenarios
 ```
 
-Laporan HTML dan JSON tersedia di `reports/`. Jika skenario gagal dan sesi perangkat tersedia, laporan melampirkan screenshot dan XML tampilan.
+## Test reports
 
-## Dokumentasi dan bukti pengujian
+`npm.cmd test` and `npm.cmd run test:smoke` write Cucumber reports to `reports/cucumber.html` and `reports/cucumber.json`. They also save the latest run's results to `reports/allure-results/`. If a scenario fails while a device session is available, the reports include a screenshot and the screen's XML hierarchy.
 
-- [Smoke test Python dan daftar locator](docs/automation.md)
-- [Bukti QA checkout dengan voucher](docs/qa-checkout.md)
-- [Hasil smoke test 11 November 2026](artifacts/appium/result.json) dan [laporan verifikasi](artifacts/verification.json)
-- [Hasil smoke test katalog 19 November 2026](artifacts/catalog-appium/result.json) dan [laporan verifikasi](artifacts/catalog-verification.json)
+Generate the Allure dashboard from the workspace root using the same `JAVA_HOME` as the Appium setup.
+
+```powershell
+npm.cmd run report:allure
+```
+
+Open `reports/allure-report/index.html` in a browser. Use `npm.cmd run test:dry` to check Gherkin and step definitions without starting an emulator session.
+
+## Documentation and test evidence
+
+- [Python smoke test and locator reference](docs/automation.md)
+- [Checkout QA evidence for voucher testing](docs/qa-checkout.md)
+- [Smoke test results from 11 November 2026](artifacts/appium/result.json) and [verification report](artifacts/verification.json)
+- [Catalog smoke test results from 19 November 2026](artifacts/catalog-appium/result.json) and [verification report](artifacts/catalog-verification.json)

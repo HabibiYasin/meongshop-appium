@@ -3,11 +3,11 @@ import { join } from 'node:path';
 import { config } from '../support/config.mjs';
 
 export const checkoutAddress = {
-  recipient: 'Penerima Pengujian',
+  recipient: 'Test Recipient',
   phone: '081234567890',
   city: 'Jakarta',
   postalCode: '12345',
-  detail: 'Jalan Pengujian Nomor 12',
+  detail: '12 Test Street',
 };
 
 export async function loadCatalogFixture() {
@@ -16,11 +16,11 @@ export async function loadCatalogFixture() {
       JSON.parse(await readFile(join(config.source, 'assets', 'seed', `${file}.json`), 'utf8'))
     ),
   ).catch((error) => {
-    throw new Error(`Gagal membaca seed Meshop di ${config.source}. Periksa MESHOP_SOURCE.`, { cause: error });
+    throw new Error(`Could not read Meshop seed data at ${config.source}. Check MESHOP_SOURCE.`, { cause: error });
   });
 
   const voucher = vouchers.find(({ code, type }) => code === 'DEMO20' && type === 'fixed');
-  if (!voucher) throw new Error('Seed Meshop harus memuat voucher tetap DEMO20.');
+  if (!voucher) throw new Error('Meshop seed data must include the fixed-amount DEMO20 voucher.');
 
   for (const product of products) {
     if ((product.images?.length ?? 0) < 2) continue;
@@ -43,5 +43,5 @@ export async function loadCatalogFixture() {
       checkoutTotal: `Rp${new Intl.NumberFormat('id-ID').format(subtotal + delivery - discount)}`,
     };
   }
-  throw new Error('Seed Meshop memerlukan produk dengan minimal dua foto dan stok dua unit yang memenuhi minimum DEMO20.');
+  throw new Error('Meshop seed data needs a product with at least two photos and a variant with two units in stock that meet the DEMO20 minimum.');
 }

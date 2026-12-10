@@ -1,62 +1,62 @@
 import { Given, Then, When } from '@cucumber/cucumber';
 
-Given('pengguna membuka produk demo', async function () {
+Given('the user opens the demo product', async function () {
   await this.catalog.openProduct();
 });
 
-When('pengguna mencari nama produk dari katalog demo', async function () {
+When('the user searches for the demo product by name', async function () {
   await this.catalog.searchForProduct();
 });
 
-When('pengguna mencari {string}', async function (query) {
+When('the user searches for {string}', async function (query) {
   await this.catalog.search(query);
 });
 
-When('pengguna menghapus kata pencarian', async function () {
+When('the user clears the search query', async function () {
   await this.catalog.clearSearch();
 });
 
-When('pengguna membuka foto berikutnya', async function () {
+When('the user opens the next photo', async function () {
   await this.catalog.nextPhoto();
 });
 
-When('pengguna membuka foto sebelumnya', async function () {
+When('the user opens the previous photo', async function () {
   await this.catalog.previousPhoto();
 });
 
-When('pengguna mencoba menambahkan produk tanpa memilih varian', async function () {
+When('the user tries to add the product without selecting a variant', async function () {
   await this.catalog.openPurchase();
   await this.catalog.confirmPurchase();
 });
 
-When('pengguna memilih varian yang tersedia dan menambahkan {int} unit', async function (quantity) {
+When('the user selects an available variant and adds {int} units', async function (quantity) {
   await this.catalog.addAvailableUnits(quantity);
 });
 
-When('pengguna membuka keranjang dari detail produk', async function () {
+When('the user opens the cart from the product details', async function () {
   await this.catalog.openCart();
 });
 
-Then('hasil pencarian hanya memuat produk demo', async function () {
+Then('the search results contain only the demo product', async function () {
   await this.catalog.expectMatchingProduct();
 });
 
-Then('produk demo muncul di hasil pencarian', async function () {
+Then('the demo product appears in the search results', async function () {
   await this.catalog.expectProduct();
 });
 
-Then('katalog menampilkan {string}', async function (message) {
-  await this.android.expectText(message, { exact: true });
+Then('the catalog shows the no matches message', async function () {
+  await this.android.expectText('Belum ada yang cocok', { exact: true });
 });
 
-Then('galeri menampilkan foto ke-{int}', async function (photo) {
+Then('the gallery shows photo {int}', async function (photo) {
   await this.catalog.expectPhoto(photo);
 });
 
-Then('muncul pesan {string}', async function (message) {
-  await this.catalog.expectVariantError(message);
+Then('the app prompts the user to select a variant', async function () {
+  await this.catalog.expectVariantError('Pilih varian produk terlebih dahulu.');
 });
 
-Then('keranjang memuat {int} unit varian yang dipilih', async function (quantity) {
+Then('the cart contains {int} units of the selected variant', async function (quantity) {
   await this.catalog.expectCartQuantity(quantity);
 });

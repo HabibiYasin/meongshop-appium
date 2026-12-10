@@ -52,7 +52,7 @@ export class Android {
         if (!(await this.scroll(scroll))) break;
       }
     }
-    return waitFor(find, `Elemen tidak ditemukan: ${id}`);
+    return waitFor(find, `Element not found: ${id}`);
   }
 
   async click(id, options) {
@@ -76,7 +76,7 @@ export class Android {
   }
 
   async waitForNotice() {
-    await waitFor(async () => !(await this.find('id', 'app_notice')), 'Notifikasi app_notice masih muncul.');
+    await waitFor(async () => !(await this.find('id', 'app_notice')), 'The app_notice notification is still visible.');
   }
 
   async expectText(text, { within, exact = false } = {}) {
@@ -87,7 +87,7 @@ export class Android {
       : `contains(@text,${expected}) or contains(@content-desc,${expected})`;
     await waitFor(
       () => this.find('xpath', `${scope}[${matches}]`),
-      `Teks "${text}" tidak ditemukan${within ? ` pada ${within}` : ''}.`,
+      `Text "${text}" was not found${within ? ` within ${within}` : ''}.`,
     );
   }
 
@@ -96,7 +96,7 @@ export class Android {
     const except = exclude ? ` and @resource-id!=${literal(exclude)}` : '';
     const element = await waitFor(
       () => this.find('xpath', `//*[${match}${except}]`),
-      `ID dinamis tidak ditemukan: ${prefix}*${suffix}`,
+      `Dynamic ID not found: ${prefix}*${suffix}`,
     );
     return this.driver.getElementAttribute(element, 'resource-id');
   }

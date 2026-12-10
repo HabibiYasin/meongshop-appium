@@ -1,38 +1,38 @@
 import { Given, Then, When } from '@cucumber/cucumber';
 
-Given('pengguna berada di pengaturan mock Test Lab', async function () {
+Given('the user is in the Test Lab mock settings', async function () {
   await this.lab.openMockSettings();
 });
 
-When('pengguna mengatur delay {int} ms', async function (milliseconds) {
+When('the user sets a {int} ms delay', async function (milliseconds) {
   await this.lab.setDelay(milliseconds);
 });
 
-When('pengguna mengatur delay {int} ms dan memicu satu gangguan katalog', async function (milliseconds) {
+When('the user sets a {int} ms delay and triggers a one-time catalog error', async function (milliseconds) {
   await this.lab.setDelay(milliseconds);
   await this.lab.triggerCatalogError();
 });
 
-When('pengguna menyegarkan katalog', async function () {
+When('the user refreshes the catalog', async function () {
   await this.lab.refreshCatalog();
 });
 
-When('pengguna mencoba memuat ulang katalog', async function () {
+When('the user retries loading the catalog', async function () {
   await this.lab.retryCatalog();
 });
 
-When('pengguna mengonfirmasi reset data', async function () {
+When('the user confirms the data reset', async function () {
   await this.lab.resetData();
 });
 
-Then('katalog menampilkan tombol coba lagi', async function () {
+Then('the catalog shows a retry button', async function () {
   await this.lab.expectRetry();
 });
 
-Then('Test Lab menampilkan delay {int} ms', async function (milliseconds) {
+Then('Test Lab shows a delay of {int} ms', async function (milliseconds) {
   await this.lab.expectDelay(milliseconds);
 });
 
-Then('Test Lab menampilkan sesi tamu tanpa delay atau gangguan', async function () {
+Then('Test Lab shows a guest session with no delay or errors', async function () {
   await this.lab.expectDefaults();
 });

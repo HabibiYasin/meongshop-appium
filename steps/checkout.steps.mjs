@@ -1,87 +1,98 @@
 import { Given, Then, When } from '@cucumber/cucumber';
 
-Given('pengguna membuka checkout untuk {int} unit produk demo', async function (quantity) {
+const orderStatusLabels = new Map([
+  ['Unpaid', 'Belum bayar'],
+  ['Packing', 'Dikemas'],
+  ['Completed', 'Selesai'],
+]);
+
+const paymentStatusLabels = new Map([
+  ['Payment failed', 'Pembayaran gagal'],
+  ['Paid (simulation)', 'Lunas (simulasi)'],
+]);
+
+Given('the user opens checkout for {int} units of the demo product', async function (quantity) {
   await this.catalog.openCheckout(quantity);
 });
 
-Given('pengguna memiliki pesanan transfer bank yang belum dibayar', async function () {
+Given('the user has an unpaid bank transfer order', async function () {
   await this.catalog.openCheckout(1);
   await this.checkout.createBankOrder();
-  await this.checkout.expectOrderStatus('Belum bayar');
+  await this.checkout.expectOrderStatus(orderStatusLabels.get('Unpaid'));
 });
 
-When('pengguna menambahkan dan memilih alamat pengiriman baru', async function () {
+When('the user adds and selects a new shipping address', async function () {
   await this.checkout.addAndSelectAddress();
 });
 
-When('pengguna menerapkan voucher {string}', async function (code) {
+When('the user applies voucher {string}', async function (code) {
   await this.checkout.applyVoucher(code);
 });
 
-When('pengguna memilih voucher {string} dari daftar', async function (code) {
+When('the user selects voucher {string} from the list', async function (code) {
   await this.checkout.selectVoucher(code);
 });
 
-When('pengguna membuat pesanan dengan metode transfer bank', async function () {
+When('the user places an order using bank transfer', async function () {
   await this.checkout.createBankOrder();
 });
 
-When('pengguna mensimulasikan pembayaran gagal', async function () {
+When('the user simulates a failed payment', async function () {
   await this.checkout.payWithFailure();
 });
 
-When('pengguna membayar pesanan', async function () {
+When('the user pays for the order', async function () {
   await this.checkout.pay();
 });
 
-When('pengguna membayar kembali', async function () {
+When('the user retries the payment', async function () {
   await this.checkout.pay();
 });
 
-When('pengguna mensimulasikan pengiriman melalui Test Lab', async function () {
+When('the user simulates shipping through Test Lab', async function () {
   await this.checkout.simulateDelivery();
 });
 
-When('pengguna menyelesaikan pesanan', async function () {
+When('the user completes the order', async function () {
   await this.checkout.completeOrder();
 });
 
-When('pengguna mengirim ulasan untuk produk yang dibeli', async function () {
+When('the user submits a review for the purchased product', async function () {
   await this.checkout.submitReview();
 });
 
-When('pengguna membuka ulang aplikasi dan melihat daftar pesanan selesai', async function () {
+When('the user restarts the app and opens the completed orders list', async function () {
   await this.checkout.reopenCompletedOrders();
 });
 
-Then('checkout menampilkan nama penerima baru', async function () {
+Then("checkout shows the new recipient's name", async function () {
   await this.checkout.expectNewAddress();
 });
 
-Then('voucher ditolak dengan pesan {string}', async function (message) {
-  await this.checkout.expectVoucherError(message);
+Then('checkout rejects the voucher as expired', async function () {
+  await this.checkout.expectVoucherError('Voucher sudah kedaluwarsa.');
 });
 
-Then('checkout menampilkan voucher aktif {string}', async function (code) {
+Then('checkout shows {string} as the active voucher', async function (code) {
   await this.checkout.expectActiveVoucher(code);
 });
 
-Then('total pembayaran sesuai harga, ongkir, dan diskon', async function () {
+Then('the payment total matches the price, shipping cost, and discount', async function () {
   await this.checkout.expectTotal();
 });
 
-Then('status pesanan adalah {string}', async function (status) {
-  await this.checkout.expectOrderStatus(status);
+Then('the order status is {string}', async function (status) {
+  await this.checkout.expectOrderStatus(orderStatusLabels.get(status) ?? status);
 });
 
-Then('status pembayaran adalah {string}', async function (status) {
-  await this.checkout.expectPaymentStatus(status);
+Then('the payment status is {string}', async function (status) {
+  await this.checkout.expectPaymentStatus(paymentStatusLabels.get(status) ?? status);
 });
 
-Then('ulasan muncul di detail pesanan', async function () {
+Then('the review appears in the order details', async function () {
   await this.checkout.expectSavedReview();
 });
 
-Then('pesanan yang sama tetap tampil dengan status {string}', async function (status) {
-  await this.checkout.expectOrderInHistory(status);
+Then('the same order still appears with status {string}', async function (status) {
+  await this.checkout.expectOrderInHistory(orderStatusLabels.get(status) ?? status);
 });
