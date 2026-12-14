@@ -1,0 +1,15 @@
+{
+  "id": "qa-voucher",
+  "storeId": "spz",
+  "categoryId": "tech",
+  "name": "Produk Uji Voucher Appium",
+  "description": "Produk khusus pengujian batas minimum dan potongan voucher.",
+  "images": ["assets/images/SPKP1.png"],
+  "price": 99999,
+  "stock": 0,
+  "variants": [
+    {"id": "qa-under-minimum", "attributes": {"Paket": "Di bawah minimum"}, "price": 99999, "stock": 5},
+    {"id": "qa-at-minimum", "attributes": {"Paket": "Tepat minimum"}, "price": 100000, "stock": 5},
+    {"id": "qa-over-cap", "attributes": {"Paket": "Di atas batas potongan"}, "price": 500000, "stock": 5}
+  ]
+}

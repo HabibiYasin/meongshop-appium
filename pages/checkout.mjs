@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { checkoutAddress } from '../fixtures/catalog.mjs';
 import { config } from '../support/config.mjs';
 
@@ -53,6 +54,33 @@ export class CheckoutPage {
     await this.android.expectText(`Kode aktif: ${code}`, { within, exact: true });
   }
 
+  async removeVoucher() {
+    await this.android.toTop();
+    await this.android.click('checkout_remove_voucher_button', { scroll: 'down' });
+  }
+
+  async expectNoActiveVoucher() {
+    await this.android.toTop();
+    await this.android.element('checkout_list_vouchers_button', { scroll: 'down' });
+    await this.android.element('checkout_payment_input', { scroll: 'down' });
+    assert.equal(await this.android.find('id', 'checkout_active_voucher'), undefined);
+  }
+
+  async expectVoucherBreakdown(subtotal, discount) {
+    await this.android.element('checkout_final_total', { scroll: 'down' });
+    const summary = await this.android.readText(
+      'xpath', '//*[@resource-id="checkout_final_total"]/parent::*',
+    );
+    const match = /Subtotal produk\s+(Rp[\d.]+)\s+Ongkir \(1 toko\)\s+Rp([\d.]+)\s+Diskon\s+(Rp-?[\d.]+)/.exec(summary);
+    assert.ok(match, `Checkout summary is missing an amount: ${summary}`);
+    const formatRupiah = (amount) => `Rp${new Intl.NumberFormat('id-ID').format(amount)}`;
+    assert.equal(match[1], formatRupiah(subtotal));
+    assert.equal(match[3], formatRupiah(discount === 0 ? 0 : -discount));
+    const shipping = Number(match[2].replaceAll('.', ''));
+    await this.android.expectText(`Total pembayaran\n${formatRupiah(subtotal + shipping - discount)}`,
+      { within: 'checkout_final_total', exact: true });
+  }
+
   async expectTotal() {
     await this.android.element('checkout_final_total', { scroll: 'down' });
     await this.android.expectText(this.fixture.checkoutTotal, { within: 'checkout_final_total' });
@@ -87,13 +115,17 @@ export class CheckoutPage {
     return this.android.click(`order_${this.orderId}_pay_button`, { scroll: 'down' });
   }
 
-  async simulateDelivery() {
+  async simulateDelivery(status = 'Dikirim') {
     await this.android.click(`order_${this.orderId}_lab_button`, { scroll: 'down' });
+    if (status !== 'Dikirim') {
+      await this.android.click('lab_order_status_input', { scroll: 'down' });
+      await this.android.clickText(status);
+    }
     await this.android.click('lab_order_transition_button', { scroll: 'down' });
     await this.android.expectText('Status diperbarui sesuai aturan transisi.', { within: 'app_notice', exact: true });
     await this.android.back();
     await this.android.toTop();
-    await this.expectOrderStatus('Dikirim');
+    await this.expectOrderStatus(status);
   }
 
   async completeOrder() {

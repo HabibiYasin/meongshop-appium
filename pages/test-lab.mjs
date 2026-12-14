@@ -55,5 +55,6 @@ export class TestLabPage {
     await this.expectDelay(0);
     await this.android.expectText('Sesi: tamu', { within: 'lab_active_config' });
     await this.android.expectText('Error sekali: tidak ada', { within: 'lab_active_config' });
+    await this.android.hideKeyboard();
   }
 }

@@ -113,6 +113,21 @@ export class Android {
     });
   }
 
+  async readText(using, locator) {
+    const element = await waitFor(() => this.find(using, locator), `Element not found: ${locator}`);
+    return await this.driver.getElementAttribute(element, 'text')
+      || await this.driver.getElementAttribute(element, 'content-desc');
+  }
+
+  async clickText(text) {
+    const label = literal(text);
+    const locator = `//*[@text=${label} or @content-desc=${label}]`;
+    await retryStale(async () => {
+      const element = await waitFor(() => this.find('xpath', locator), `Text "${text}" was not found.`);
+      await this.driver.elementClick(element);
+    });
+  }
+
   scroll(direction) {
     return this.gesture('scrollGesture', direction);
   }

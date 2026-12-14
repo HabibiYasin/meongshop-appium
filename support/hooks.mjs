@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadCatalogFixture } from '../fixtures/catalog.mjs';
 import { AccountPage } from '../pages/account.mjs';
+import { ActivityPage } from '../pages/activity.mjs';
 import { CatalogPage } from '../pages/catalog.mjs';
 import { CheckoutPage } from '../pages/checkout.mjs';
 import { TestLabPage } from '../pages/test-lab.mjs';
@@ -23,6 +24,7 @@ Before(async function () {
   this.driver = await openSession();
   this.android = new Android(this.driver);
   this.account = new AccountPage(this.android);
+  this.activity = new ActivityPage(this.android);
   this.catalog = new CatalogPage(this.android, fixture);
   this.checkout = new CheckoutPage(this.android, fixture);
   this.lab = new TestLabPage(this.android);

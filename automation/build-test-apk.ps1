@@ -40,6 +40,15 @@ try {
         Copy-Item -LiteralPath (Join-Path $source $relativePath) -Destination $targetParent -Recurse
     }
 
+    $productsPath = Join-Path $staging 'assets/seed/products.json'
+    $products = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($productsPath))
+    $voucherProduct = [IO.File]::ReadAllText((Join-Path $workspace 'fixtures/voucher-product.json')) | ConvertFrom-Json
+    if ($products.id -contains $voucherProduct.id) {
+        throw "The Meshop catalog already contains the test product ID $($voucherProduct.id)."
+    }
+    $products += $voucherProduct
+    [IO.File]::WriteAllText($productsPath, (ConvertTo-Json -InputObject $products -Depth 30))
+
     $testBuild = @"
 
 android {

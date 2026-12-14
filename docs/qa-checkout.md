@@ -1,10 +1,10 @@
 # QA automation evidence · Checkout with a voucher
 
-The scenario tagged `@checkout` and `@smoke` checks a new address, expired
-voucher rejection, total calculation, and creation of a bank transfer order.
-It ran on Android Emulator 17 (API 37) with Appium 3.9.0 and UiAutomator2 8.7.3.
+This historical run covered a new address, expired voucher rejection, total
+calculation, and creation of a bank transfer order in one scenario. It ran on
+Android Emulator 17 (API 37) with Appium 3.9.0 and UiAutomator2 8.7.3.
 The **Meongshop Appium** APK was built from commit `cb4b220`.
-[Checkout scenario](../features/checkout.feature#L8) ·
+[Current checkout scenarios](../features/checkout.feature) ·
 [APK source commit](https://github.com/HabibiYasin/meongshop/commit/cb4b2204917416a95ca81a82370404583c97f23f)
 
 ## Results
@@ -38,7 +38,7 @@ When the Appium server is running and the APK is installed, run the command
 from the root of `Meshop Testing Appium`. [Setup instructions](../README.md)
 
 ```powershell
-npm.cmd test -- --tags '@checkout and @smoke'
+npm.cmd test -- --tags '(@checkout and @smoke) or @VOC-001 or @VOC-005 or @ORD-001'
 ```
 
 The new run writes reports to `reports/cucumber.html` and `reports/cucumber.json`.

@@ -11,7 +11,7 @@ const paymentStatusLabels = new Map([
   ['Paid (simulation)', 'Lunas (simulasi)'],
 ]);
 
-Given('the user opens checkout for {int} units of the demo product', async function (quantity) {
+Given('the user opens checkout for {int} unit(s) of the demo product', async function (quantity) {
   await this.catalog.openCheckout(quantity);
 });
 
@@ -69,15 +69,11 @@ Then("checkout shows the new recipient's name", async function () {
   await this.checkout.expectNewAddress();
 });
 
-Then('checkout rejects the voucher as expired', async function () {
-  await this.checkout.expectVoucherError('Voucher sudah kedaluwarsa.');
-});
-
 Then('checkout shows {string} as the active voucher', async function (code) {
   await this.checkout.expectActiveVoucher(code);
 });
 
-Then('the payment total matches the price, shipping cost, and discount', async function () {
+Then('the payment total matches the price and shipping cost', async function () {
   await this.checkout.expectTotal();
 });
 

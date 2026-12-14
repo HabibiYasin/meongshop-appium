@@ -14,10 +14,13 @@ By default, the `Meshop` source directory sits alongside the Appium workspace. I
 | --- | --- |
 | [Sign-in](features/login.feature) | Normal and VIP accounts, starting balances, blocked accounts, and invalid passwords |
 | [Catalog](features/catalog.feature) | Product search, clearing a search with no matches, the photo gallery, required variants, and cart quantity |
-| [Checkout](features/checkout.feature) | Addresses, vouchers, totals, payment retries, order completion, reviews, and order history after restarting |
+| [Storefront](features/store.feature) | Store-only search, clearing results, and opening a product card |
+| [Checkout](features/checkout.feature) | Addresses, totals, payment retries, reviews, and order history after restarting |
+| [Vouchers](features/voucher.feature) | Minimum subtotal, discount cap, VIP eligibility, expiration, unknown codes, and voucher removal |
+| [Order status](features/order-status.feature) | Activity counters for unpaid, packing, shipped, and completed orders, plus failed payments |
 | [Test Lab](features/test-lab.feature) | One-time catalog errors, retry recovery, delay, and data reset |
 
-Step definitions in `steps/` use page objects in `pages/`. The fixture in `fixtures/` reads products, variants, stores, and vouchers from the Meshop seed data to select a product and calculate the checkout total.
+Step definitions in `steps/` use page objects in `pages/`. The catalog fixture reads Meshop seed data to select a product and calculate the checkout total. The APK build adds [a voucher test product](fixtures/voucher-product.json) to the temporary catalog so the suite can check both sides of the DEMO20 minimum.
 
 ## Terminal 1 · Start the Appium server
 
@@ -59,6 +62,9 @@ npm.cmd run test:dry               # Check Gherkin and step definitions
 npm.cmd run test:smoke             # Run the five smoke scenarios
 npm.cmd test                       # Run all scenarios
 npm.cmd test -- --tags '@checkout' # Run checkout scenarios
+npm.cmd test -- --tags '@voucher' # Run voucher scenarios
+npm.cmd test -- --tags '@order-status' # Run Activity counter scenarios
+npm.cmd test -- --tags '@VOC-002' # Run a single case by its workbook ID
 ```
 
 ## Test reports
@@ -77,5 +83,6 @@ Open `reports/allure-report/index.html` in a browser. Use `npm.cmd run test:dry`
 
 - [Python smoke test and locator reference](docs/automation.md)
 - [Checkout QA evidence for voucher testing](docs/qa-checkout.md)
+- [Excel test cases](docs/Meshop-Test-Cases.xls)
 - [Smoke test results from 11 November 2026](artifacts/appium/result.json) and [verification report](artifacts/verification.json)
 - [Catalog smoke test results from 19 November 2026](artifacts/catalog-appium/result.json) and [verification report](artifacts/catalog-verification.json)
