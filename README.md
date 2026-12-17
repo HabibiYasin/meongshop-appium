@@ -2,6 +2,8 @@
 
 This Android end-to-end suite uses Appium, UiAutomator2, and Cucumber.js. It resets the test package `id.meshop.meshop.appium` before each scenario. Run one test process per emulator.
 
+[Watch the Appium test automation demo on YouTube](https://www.youtube.com/watch?v=IS7TnWLZ7B8)
+
 This workspace reads seed data and builds the APK from the Meongshop project. If you need a copy of the app source, run this command from the parent directory of the Appium workspace. [Meongshop repository](https://github.com/HabibiYasin/meongshop)
 
 ```powershell
