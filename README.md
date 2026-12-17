@@ -79,6 +79,16 @@ npm.cmd run report:allure
 
 Open `reports/allure-report/index.html` in a browser. Use `npm.cmd run test:dry` to check Gherkin and step definitions without starting an emulator session.
 
+### Test evidence screenshots
+
+The Allure report from 17 December 2026 shows 28 passing test cases across seven feature areas.
+
+![Allure overview showing 28 test cases with a 100% pass rate](docs/screenshots/allure-overview.png)
+
+![Allure Suites view showing individual scenario results](docs/screenshots/allure-suites.png)
+
+![Gherkin scenarios for checkout voucher eligibility and discounts](docs/screenshots/voucher-scenarios.png)
+
 ## Documentation and test evidence
 
 - [Python smoke test and locator reference](docs/automation.md)
